@@ -4,15 +4,12 @@ package main
 const (
 	VAR      = "VAR"
 	INT_LIT  = "INT_LIT"
-	FLOAT = "FLOAT"
 	ASSIGN   = "ASSIGN"
 	ARITH_OP = "ARITH_OP"
 	LPAREN   = "LPAREN"
 	RPAREN   = "RPAREN"
 	SEMI     = "SEMI"
 )
-
-// ===================== Mesin DFA generik =====================
 
 // DFA = (Q, Σ, δ, q0, F)
 type DFA struct {
@@ -53,10 +50,7 @@ func (d *DFA) Run(lexeme string) (string, bool) {
 const (
 	letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 	digits  = "0123456789"
-	float = "."
 )
-
-// ===================== Definisi 5 DFA =====================
 
 // 1. dfaVariable: diawali huruf atau _, diikuti 0 atau lebih huruf, digit, atau _
 //
@@ -79,13 +73,6 @@ var integerDFA = func() *DFA {
 	d.addTrans(0, digits, 1)
 	d.addTrans(1, digits, 1)
 	d.Accept[1] = INT_LIT
-	return d
-}()
-
-var floatDFA = func() *DFA {
-	d := newDFA()
-	d.addTrans(digits, ".", digits)
-	d.Accept[1] = FLOAT
 	return d
 }()
 
@@ -125,7 +112,6 @@ var delimiterDFA = func() *DFA {
 	return d
 }()
 
-// ===================== Fungsi-fungsi DFA =====================
 // Masing-masing mengembalikan (namaToken, true) jika diterima,
 // atau ("", false) jika rejected.
 
@@ -144,7 +130,7 @@ type dfaModule struct {
 // dfaPriority: urutan pengecekan sesuai tabel prioritas pada spesifikasi tugas.
 var dfaPriority = []dfaModule{
 	{"dfaVariable", dfaVariable},   // 1
-	{"dfaInteger", dfaInteger},     // 2
+	{"dfaInteger", dfaInteger},     // 2 
 	{"dfaAssignOp", dfaAssignOp},   // 3
 	{"dfaArithOp", dfaArithOp},     // 4
 	{"dfaDelimiter", dfaDelimiter}, // 5
