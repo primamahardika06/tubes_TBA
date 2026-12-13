@@ -8,8 +8,8 @@ Butuh Go 1.21 atau lebih baru. Jalankan dari folder yang berisi `main.go`.
 
 ```bash
 go run .                          # memproses testcases/example.cpp
-go run . testcases/acc.cpp  
-go run . testcases/rej.cpp        # memproses file tertentu
+go run . testcases/acc.cpp        # memproses file tertentu
+go run . testcases/rej.cpp
 ```
 
 Output ke stdout:
@@ -79,7 +79,6 @@ File .cpp → 1. Split → []string → 2. Multi-DFA → []Token  atau  "Syntax 
 | `dfa.go` | Tahap 2, kelima DFA dan fungsi `MultiDFA` |
 | `testcases/example.cpp` | Contoh input dari spesifikasi tugas |
 | `testcases/acc.cpp`, `testcases/rej.cpp` | Test case dari spesifikasi tugas |
-| `docs/rancangan_dfa.md` | Definisi formal, diagram, dan tabel transisi tiap DFA |
 | `docs/rancangan_dfa.pdf` | STD manual tiap DFA |
 | `docs/hasil_run.pdf` | Contoh hasil run program |
 
